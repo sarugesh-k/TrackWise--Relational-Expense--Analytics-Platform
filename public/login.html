@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackWise | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .login-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2832&auto=format&fit=crop') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .login-card {
+            width: 400px;
+            padding: 40px;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+        }
+
+        .auth-link {
+            color: var(--primary-neon);
+            text-decoration: none;
+            margin-top: 20px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-card glass animate-fade">
+            <div class="logo neon-text">TrackWise</div>
+            <h2 id="authTitle" style="margin-bottom: 20px;">Welcome Back</h2>
+
+            <form id="authForm">
+                <div class="input-group" id="usernameGroup" style="display: none;">
+                    <label>User Name</label>
+                    <input type="text" id="username" class="input-field" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" class="input-field" placeholder="name@company.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="password" class="input-field" placeholder="••••••••" required>
+                        <i class="far fa-eye"
+                            style="position: absolute; right: 15px; top: 12px; cursor: pointer; color: var(--text-dim);"
+                            onclick="togglePassword()"></i>
+                    </div>
+                </div>
+                <button type="submit" id="authBtn" class="neon-btn" style="width: 100%; margin-top: 10px;">Sign
+                    In</button>
+            </form>
+
+            <a href="#" id="toggleAuth" class="auth-link">Don't have an account? Register</a>
+        </div>
+    </div>
+
+    <script>
+        let isLogin = true;
+
+        function togglePassword() {
+            const pwd = document.getElementById('password');
+            pwd.type = pwd.type === 'password' ? 'text' : 'password';
+        }
+
+        document.getElementById('toggleAuth').onclick = (e) => {
+            e.preventDefault();
+            isLogin = !isLogin;
+            document.getElementById('authTitle').innerText = isLogin ? 'Welcome Back' : 'Create Account';
+            document.getElementById('authBtn').innerText = isLogin ? 'Sign In' : 'Sign Up';
+            document.getElementById('toggleAuth').innerText = isLogin ? "Don't have an account? Register" : "Already have an account? Login";
+            document.getElementById('usernameGroup').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('username').required = !isLogin;
+        };
+
+        document.getElementById('authForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
+            const payload = {
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+            if (!isLogin) payload.username = document.getElementById('username').value;
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    if (isLogin) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        alert('Registration successful! Please login.');
+                        location.reload();
+                    }
+                } else {
+                    alert(data.message || data.error);
+                }
+            } catch (err) {
+                alert('Connection error');
+            }
+        };
+    </script>
+</body>
+
+</html>

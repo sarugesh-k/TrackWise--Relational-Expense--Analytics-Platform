@@ -1,0 +1,97 @@
+:root {
+    --primary-neon: #6366f1;
+    /* Indigo */
+    --secondary-neon: #10b981;
+    /* Emerald */
+    --accent-rose: #f43f5e;
+    /* Rose */
+    --accent-cyan: #06b6d4;
+    /* Cyan */
+    --accent-violet: #8b5cf6;
+    /* Violet */
+    --bg-dark: radial-gradient(circle at top left, #030712, #111827);
+    --card-glass: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-white: #f8fafc;
+    --text-dim: #94a3b8;
+    --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    --shadow-indigo: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Outfit', 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+.glass {
+    background: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-premium);
+}
+
+.neon-text {
+    color: var(--primary-neon);
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+.neon-btn {
+    background: linear-gradient(135deg, var(--primary-neon), #4f46e5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.neon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+    filter: brightness(1.1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* Fix for select options visibility */
+select option {
+    background: #1a1b3a;
+    color: white;
+}
+
+select:focus {
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
